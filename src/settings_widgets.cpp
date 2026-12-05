@@ -148,6 +148,7 @@ void configure_toggles(ui::FrontendTheme& result) {
         a.normal.set_border_width(0);
         a.normal.set_border_radius(0);
         a.normal.set_opacity(1);
+        a.disabled.set_opacity(.4f);
         a.normal.set_background_color(transparent);
         a.normal.set_decorator(decorator);
         for (auto* state : { &a.hover, &a.focus }) {

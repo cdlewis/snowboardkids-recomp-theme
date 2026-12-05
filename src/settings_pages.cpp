@@ -132,6 +132,8 @@ void configure_assignment_page(ui::FrontendTheme& result, const Fonts& fonts) {
 void configure_mod_details(ui::FrontendTheme& result, const Fonts& fonts) {
     auto& mods = result.mods;
     mods.enable_toggle = ui::TogglePreset::Filled;
+    caption(mods.enable_caption, fonts.detail, 20, 28);
+    mods.enable_caption.style.set_color(white);
     mods.list.set_min_width(0);
     mods.details.set_min_width(0);
     mods.details.set_min_height(0);
