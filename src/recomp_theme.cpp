@@ -1,4 +1,5 @@
 #include "recomp_theme.h"
+#include "settings_style.h"
 
 #include "elements/ui_modal.h"
 #include "elements/ui_frontend_theme.h"
@@ -15,7 +16,7 @@ void apply() {
     using ui_theme::color;
 
     register_primary_font("Fredoka.ttf", "Fredoka");
-    register_extra_font("LatoLatin-Regular.ttf");
+    register_extra_font("LatoLatin-Regular.ttf", true);
     register_extra_font("LatoLatin-Italic.ttf");
     register_extra_font("LatoLatin-Bold.ttf");
     register_extra_font("LatoLatin-BoldItalic.ttf");
@@ -201,6 +202,21 @@ void apply() {
     frontend_theme.mods.details.set_background_color(Color{ 0, 0, 0, 0 });
     frontend_theme.mods.enable_toggle = ui_theme::TogglePreset::Filled;
 
+    // ROM-backed settings are opt-in. Shared frontend defaults remain available.
+    // The launcher and its ordinary prompts work before any ROM is selected.
+    // Native settings are enabled only after all ROM assets have been prepared.
+    frontend_theme.settings_layout = ui_theme::SettingsLayout::TopTabs;
+    set_color(color::TextActive, Color{255,240,0,255});
+    set_color(color::TextInactive, Color{255,255,255,255});
+    frontend_theme.modal.tabs->indicator.set_height(0);
+    ui_theme::set_frontend_theme(frontend_theme);
+    recompui::config::set_available(false);
+}
+
+void activate_rom_assets(const std::string& background_source, recompui::Color background_color,
+                         const std::array<recompui::Color, 4>& player_colors, const std::string& font_prefix) {
+    auto frontend_theme = ui_theme::get_frontend_theme();
+    configure_settings_style(frontend_theme, background_source, background_color, player_colors, font_prefix);
     ui_theme::set_frontend_theme(frontend_theme);
 }
 

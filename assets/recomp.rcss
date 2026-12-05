@@ -5,3 +5,56 @@
 body {
   font-family: Fredoka;
 }
+
+@spritesheet retro-checkbox-sheet {
+  src: retro/checkbox.png;
+  retro-checkbox: 0px 0px 24px 24px;
+}
+@spritesheet retro-checkbox-checked-sheet {
+  src: retro/checkbox-checked.png;
+  retro-checkbox-checked: 0px 0px 24px 24px;
+}
+@spritesheet retro-scroll-up-sheet {
+  src: retro/scroll-up.png;
+  retro-scroll-up: 0px 0px 18px 18px;
+}
+@spritesheet retro-scroll-down-sheet {
+  src: retro/scroll-down.png;
+  retro-scroll-down: 0px 0px 18px 18px;
+}
+.settings-frame scrollbarvertical {
+  width: 28dp;
+}
+.settings-frame scrollbarvertical slidertrack {
+  width: 24dp;
+  background: #45456e;
+  border-radius: 0;
+  opacity: 1;
+}
+.settings-frame scrollbarvertical sliderbar {
+  width: 20dp;
+  min-height: 40dp;
+  margin-left: 2dp;
+  background: #fff000;
+  border-radius: 0;
+  opacity: 1;
+}
+.settings-frame scrollbarvertical sliderbar:hover,
+.settings-frame scrollbarvertical sliderbar:active {
+  background: #fff000;
+  opacity: 1;
+}
+.settings-frame scrollbarvertical sliderarrowdec,
+.settings-frame scrollbarvertical sliderarrowinc {
+  width: 24dp;
+  height: 24dp;
+  opacity: 1;
+}
+.settings-frame scrollbarvertical sliderarrowdec { decorator: image(retro-scroll-up); }
+.settings-frame scrollbarvertical sliderarrowinc { decorator: image(retro-scroll-down); }
+
+@spritesheet retro-keycap-sheet {
+  src: retro/keycap.png;
+  retro-keycap: 0px 0px 24px 24px;
+  retro-keycap-inner: 6px 6px 12px 12px;
+}

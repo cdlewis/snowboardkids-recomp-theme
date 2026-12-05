@@ -3,6 +3,10 @@ cmake_minimum_required(VERSION 3.20)
 # Theme translation unit, compiled into the consumer's target.
 set(SNOWBOARDKIDS_THEME_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/recomp_theme.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/settings_style.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/settings_widgets.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/settings_pages.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/settings_background.cpp
     CACHE INTERNAL "Shared Snowboard Kids theming sources")
 
 # Directory holding recomp_theme.h.
